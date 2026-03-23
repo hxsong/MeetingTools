@@ -1,0 +1,72 @@
+@media (max-width: 768px) {
+    .container {
+        padding: 16px;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+    }
+
+    .header-left h1 {
+        font-size: 22px;
+    }
+
+    .date-nav {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .date-quick-nav {
+        flex-wrap: wrap;
+    }
+
+    .content-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+        display: none;
+    }
+
+    .meeting-info-header {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .meeting-meta {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .meeting-item-header {
+        flex-wrap: wrap;
+    }
+
+    .item-meta {
+        margin-left: 56px;
+        margin-top: 8px;
+        width: 100%;
+    }
+
+    .links-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 1024px) {
+    .links-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

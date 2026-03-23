@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>会议事项预览和导航</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2318181d'/><circle cx='30' cy='35' r='10' fill='%23e8c547'/><circle cx='70' cy='35' r='10' fill='%23e8c547'/><path d='M25 70 Q50 50 75 70' stroke='%23e8c547' stroke-width='6' fill='none' stroke-linecap='round'/></svg>" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/meeting.css">
+    <link rel="stylesheet" href="css/items.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-left">
+                <div class="header-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>会议事项预览和导航</h1>
+                    <p>提前预览会议流程，会中快速导航</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-primary" onclick="openNewMeetingModal(null, true)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    新建会议
+                </button>
+                <button class="btn btn-secondary" onclick="exportData()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    导出
+                </button>
+                <label class="btn btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    导入
+                    <input type="file" class="file-input" accept=".json" onchange="importData(event)">
+                </label>
+                <button class="btn btn-secondary" onclick="clearAllData()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                    </svg>
+                    清除数据
+                </button>
+            </div>
+        </header>
+
+        <div class="date-nav">
+            <div class="date-quick-nav">
+                <button class="quick-btn" onclick="setQuickDate('today')">今天</button>
+                <button class="quick-btn" onclick="setQuickDate('tomorrow')">明天</button>
+                <button class="quick-btn" onclick="setQuickDate('prevWeek')">上周</button>
+                <button class="quick-btn" onclick="setQuickDate('nextWeek')">下周</button>
+            </div>
+            <div class="date-picker-wrapper">
+                <div class="date-display" onclick="toggleCalendar()">
+                    <span id="currentDate"></span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 8px; vertical-align: middle;">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                </div>
+                <div class="calendar-popup" id="calendarPopup">
+                    <div class="calendar-header">
+                        <select id="calendarYear" onchange="onCalendarSelectChange()"></select>
+                        <select id="calendarMonth" onchange="onCalendarSelectChange()"></select>
+                        <div class="calendar-nav">
+                            <button onclick="changeMonth(-1)">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="15 18 9 12 15 6"/>
+                                </svg>
+                            </button>
+                            <button onclick="changeMonth(1)">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="9 18 15 12 9 6"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="calendar-weekday">日</div>
+                        <div class="calendar-weekday">一</div>
+                        <div class="calendar-weekday">二</div>
+                        <div class="calendar-weekday">三</div>
+                        <div class="calendar-weekday">四</div>
+                        <div class="calendar-weekday">五</div>
+                        <div class="calendar-weekday">六</div>
+                    </div>
+                    <div class="calendar-grid" id="calendarDays"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="meetingContainer">
+            <div class="no-meeting" id="noMeeting">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <h3>该日期暂无会议</h3>
+                <p>请选择其他日期或新建会议</p>
+            </div>
+
+            <div id="meetingListSection" style="display: none;">
+                <div class="meeting-list-header">
+                    <span>该日期共有 <span id="meetingCount">0</span> 个会议</span>
+                    <button class="btn btn-primary" onclick="openNewMeetingModal(null, true)" style="padding: 8px 16px; font-size: 13px;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        新建会议
+                    </button>
+                </div>
+                <div class="meeting-list" id="meetingList"></div>
+            </div>
+
+            <div id="meetingContent" style="display: none;">
+                <div class="meeting-info">
+                    <div class="meeting-info-header">
+                        <div>
+                            <h2 class="meeting-title" id="meetingTitle"></h2>
+                            <div class="meeting-meta">
+                                <div class="meta-item">
+                                    <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12 6 12 12 16 14"/>
+                                    </svg>
+                                    <span id="meetingTime"></span>
+                                </div>
+                                <div class="meta-item">
+                                    <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="12" cy="7" r="4"/>
+                                    </svg>
+                                    <span id="meetingHost"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="meeting-info-actions">
+                            <button class="btn btn-secondary" onclick="backToMeetingList()" id="backToListBtn" style="display: none;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="15 18 9 12 15 6"/>
+                                </svg>
+                                返回
+                            </button>
+                            <button class="btn btn-secondary" id="editMeetingBtn" onclick="editCurrentMeeting()" style="display: none;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                                编辑会议
+                            </button>
+                        </div>
+                    </div>
+                    <div class="meeting-participants" id="meetingParticipants"></div>
+                </div>
+
+                <div class="main-content">
+                        <div class="items-header">
+                            <div class="items-count">共 <span id="itemsCount">0</span> 个事项</div>
+                            <div class="next-item-hint" id="nextItemHint" style="display: none;">
+                                <span class="label">下一项：</span>
+                                <span class="next-title" id="nextItemTitle"></span>
+                            </div>
+                        </div>
+                        <div class="meeting-items" id="meetingItems"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span id="toastMessage"></span>
+    </div>
+
+    <div class="modal-overlay" id="meetingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">新建会议</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-section">
+                    <div class="form-section-title">会议信息</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label required">会议日期</label>
+                            <input type="date" class="form-input" id="formMeetingDate">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">会议标题</label>
+                            <input type="text" class="form-input" id="formMeetingTitle" placeholder="请输入会议标题">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label required">开始时间</label>
+                            <input type="time" class="form-input" id="formMeetingStartTime" onchange="updateDuration()">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">结束时间</label>
+                            <input type="time" class="form-input" id="formMeetingEndTime" onchange="updateDuration()">
+                        </div>
+                    </div>
+                    <div class="duration-display" id="durationDisplay">时长：<span>0 分钟</span></div>
+                    <div class="form-row" style="margin-top: 16px;">
+                        <div class="form-group">
+                            <label class="form-label required">主持人</label>
+                            <input type="text" class="form-input" id="formMeetingHost" placeholder="请输入主持人姓名">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">参会人员</label>
+                        <div class="participants-list" id="participantsList"></div>
+                        <div class="add-participant-row">
+                            <input type="text" class="form-input" id="newParticipant" placeholder="输入参会人员姓名" onkeypress="handleParticipantKeypress(event)">
+                            <button class="btn btn-secondary" onclick="addParticipant()" style="padding: 10px 16px;">添加</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="form-section-title">会议事项</div>
+                    <div class="items-editor" id="itemsEditor">
+                        <div class="items-editor-header">
+                            <span class="items-editor-title">事项列表</span>
+                            <button class="item-editor-btn" onclick="addNewItem()">+ 添加事项</button>
+                        </div>
+                        <div id="itemsEditorList"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="modal-footer-left">
+                    <button class="btn btn-danger" id="deleteMeetingBtn" onclick="deleteMeeting()" style="display: none;">删除会议</button>
+                </div>
+                <div class="modal-footer-right">
+                    <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+                    <button class="btn btn-primary" onclick="saveMeeting()">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/items.js"></script>
+    <script src="js/meeting.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

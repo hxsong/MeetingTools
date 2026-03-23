@@ -1,0 +1,321 @@
+.content-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+}
+
+.sidebar {
+    position: sticky;
+    top: 24px;
+    height: fit-content;
+}
+
+.toc {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 16px;
+}
+
+.toc-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-tertiary);
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.toc-list {
+    list-style: none;
+}
+
+.toc-item {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.toc-item:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.toc-item.active {
+    background: var(--accent-glow);
+    color: var(--accent-primary);
+    border-left: 2px solid var(--accent-primary);
+}
+
+.toc-item-number {
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.6;
+    min-width: 20px;
+}
+
+.main-content {
+    min-width: 0;
+}
+
+.items-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.items-count {
+    font-size: 14px;
+    color: var(--text-tertiary);
+}
+
+.items-count span {
+    color: var(--accent-primary);
+    font-weight: 600;
+}
+
+.next-item-hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.next-item-hint .label {
+    color: var(--text-tertiary);
+}
+
+.next-item-hint .next-title {
+    color: var(--info);
+    font-weight: 500;
+}
+
+.meeting-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.meeting-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: var(--transition);
+    animation: fadeIn 0.3s ease forwards;
+}
+
+.meeting-item:nth-child(1) { animation-delay: 0.05s; }
+.meeting-item:nth-child(2) { animation-delay: 0.1s; }
+.meeting-item:nth-child(3) { animation-delay: 0.15s; }
+.meeting-item:nth-child(4) { animation-delay: 0.2s; }
+.meeting-item:nth-child(5) { animation-delay: 0.25s; }
+
+.meeting-item:hover {
+    border-color: var(--border-light);
+    box-shadow: var(--shadow-sm);
+}
+
+.meeting-item.active {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 1px var(--accent-primary), var(--shadow-md);
+}
+
+.meeting-item-header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    cursor: pointer;
+    gap: 16px;
+}
+
+.item-number {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+}
+
+.meeting-item.active .item-number {
+    background: var(--accent-primary);
+    color: var(--bg-primary);
+}
+
+.item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.item-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.item-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.item-description {
+    font-size: 14px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.item-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.item-time {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-tertiary);
+}
+
+.item-timer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.item-timer.running {
+    background: rgba(74, 222, 128, 0.15);
+    color: var(--success);
+}
+
+.item-timer.stopped {
+    background: rgba(251, 191, 36, 0.15);
+    color: var(--warning);
+}
+
+.item-timer-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.item-timer-btn.start {
+    background: var(--success);
+    color: white;
+}
+
+.item-timer-btn.stop {
+    background: var(--error);
+    color: white;
+}
+
+.item-timer-btn:hover {
+    transform: scale(1.1);
+}
+
+.item-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.item-action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.item-action-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.item-expand-icon {
+    color: var(--text-tertiary);
+    transition: var(--transition);
+}
+
+.meeting-item.expanded .item-expand-icon {
+    transform: rotate(180deg);
+}
+
+.meeting-item-details {
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.meeting-item.expanded .meeting-item-details {
+    padding: 0 20px 20px;
+    max-height: 500px;
+}
+
+.details-content {
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.details-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-tertiary);
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.item-full-description {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.links-section {
+    margin-bottom: 16px;
+}
