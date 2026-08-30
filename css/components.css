@@ -41,7 +41,7 @@
 }
 
 .btn-danger:hover {
-    background: rgba(248, 113, 113, 0.15);
+    background: rgba(220, 38, 38, 0.10);
 }
 
 .quick-btn {
@@ -76,17 +76,17 @@
 }
 
 .item-status.pending {
-    background: rgba(251, 191, 36, 0.15);
+    background: rgba(180, 83, 9, 0.10);
     color: var(--warning);
 }
 
 .item-status.in-progress {
-    background: rgba(96, 165, 250, 0.15);
+    background: rgba(37, 99, 235, 0.10);
     color: var(--info);
 }
 
 .item-status.completed {
-    background: rgba(74, 222, 128, 0.15);
+    background: rgba(21, 128, 61, 0.10);
     color: var(--success);
 }
 
@@ -114,17 +114,17 @@
 }
 
 .status-option.active.pending {
-    background: rgba(251, 191, 36, 0.2);
+    background: rgba(180, 83, 9, 0.15);
     color: var(--warning);
 }
 
 .status-option.active.in-progress {
-    background: rgba(96, 165, 250, 0.2);
+    background: rgba(37, 99, 235, 0.15);
     color: var(--info);
 }
 
 .status-option.active.completed {
-    background: rgba(74, 222, 128, 0.2);
+    background: rgba(21, 128, 61, 0.15);
     color: var(--success);
 }
 
@@ -218,12 +218,12 @@
     flex-shrink: 0;
 }
 
-.link-icon.doc { background: rgba(96, 165, 250, 0.15); color: #60a5fa; }
-.link-icon.ppt { background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
-.link-icon.figma { background: rgba(168, 85, 247, 0.15); color: #a855f7; }
-.link-icon.video { background: rgba(248, 113, 113, 0.15); color: #f87171; }
-.link-icon.web { background: rgba(74, 222, 128, 0.15); color: #4ade80; }
-.link-icon.task { background: rgba(251, 191, 36, 0.15); color: #fbbf24; }
+.link-icon.doc { background: rgba(37, 99, 235, 0.10); color: #2563eb; }
+.link-icon.ppt { background: rgba(180, 83, 9, 0.10); color: #b45309; }
+.link-icon.figma { background: rgba(124, 58, 237, 0.10); color: #7c3aed; }
+.link-icon.video { background: rgba(220, 38, 38, 0.10); color: #dc2626; }
+.link-icon.web { background: rgba(21, 128, 61, 0.10); color: #15803d; }
+.link-icon.task { background: rgba(180, 83, 9, 0.10); color: #b45309; }
 
 .link-info {
     flex: 1;

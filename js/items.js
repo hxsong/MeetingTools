@@ -57,7 +57,7 @@ function renderItems(items, dateStr, meetingIndex) {
                             <div class="details-label">关联链接</div>
                             <div class="links-grid">
                                 ${item.links.map(link => `
-                                    <a href="${link.url}" target="_blank" class="link-card" onclick="event.stopPropagation()">
+                                    <a href="${link.url}" target="_blank" class="link-card" onclick="event.preventDefault(); event.stopPropagation(); openLink('${link.url}')">
                                         <div class="link-icon ${link.type}">${linkTypeIcons[link.type]?.icon || '🔗'}</div>
                                         <div class="link-info">
                                             <div class="link-name">${link.name}</div>

@@ -215,12 +215,12 @@
 }
 
 .item-timer.running {
-    background: rgba(74, 222, 128, 0.15);
+    background: rgba(21, 128, 61, 0.10);
     color: var(--success);
 }
 
 .item-timer.stopped {
-    background: rgba(251, 191, 36, 0.15);
+    background: rgba(180, 83, 9, 0.10);
     color: var(--warning);
 }
 

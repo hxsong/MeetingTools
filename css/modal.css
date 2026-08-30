@@ -288,7 +288,7 @@
 }
 
 .item-editor-btn.danger:hover {
-    background: rgba(248, 113, 113, 0.15);
+    background: rgba(220, 38, 38, 0.10);
     color: var(--error);
     border-color: var(--error);
 }
@@ -346,7 +346,7 @@
 }
 
 .link-editor-btn.danger:hover {
-    background: rgba(248, 113, 113, 0.15);
+    background: rgba(220, 38, 38, 0.10);
     color: var(--error);
 }
 
