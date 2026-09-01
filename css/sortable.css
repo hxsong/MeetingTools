@@ -1,0 +1,46 @@
+/* 拖拽排序通用样式（与 js/sortable.js 类名约定一致） */
+
+/* 拖拽手柄：图标由 JS 内联渲染，此处只管布局与交互态 */
+.drag-handle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--text-tertiary);
+    cursor: grab;
+    transition: color var(--transition);
+}
+
+.drag-handle:hover {
+    color: var(--text-secondary);
+}
+
+.drag-handle:active,
+.drag-handle.dragging-handle {
+    cursor: grabbing;
+}
+
+/* 被拖拽行：半透明 + accent 虚线边框 */
+.dragging {
+    opacity: 0.45;
+    outline: 1px dashed var(--accent-primary);
+    outline-offset: -1px;
+}
+
+/* 落点指示：inset box-shadow 避免挤占布局 */
+.drop-above {
+    box-shadow: inset 0 2px 0 var(--accent-primary);
+}
+
+.drop-below {
+    box-shadow: inset 0 -2px 0 var(--accent-primary);
+}
+
+/* 触屏 / 无精确指针设备：隐藏手柄，不处理触屏拖拽 */
+@media (hover: none) {
+    .drag-handle {
+        display: none;
+    }
+}

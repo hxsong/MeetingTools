@@ -135,8 +135,9 @@ function updateLink(itemIndex, linkIndex, field, value) {
 function renderItemsEditor() {
     const container = document.getElementById('itemsEditorList');
     container.innerHTML = window.formItems.map((item, index) => `
-        <div class="item-editor">
+        <div class="item-editor" data-item-index="${index}" draggable="true">
             <div class="item-editor-header">
+                <span class="drag-handle item-drag-handle" title="拖拽排序">⠿</span>
                 <div class="item-editor-title">
                     <span class="item-editor-number">${String(index + 1).padStart(2, '0')}</span>
                     事项 ${index + 1}
@@ -165,10 +166,11 @@ function renderItemsEditor() {
                 <input type="text" class="form-input" placeholder="事项描述" value="${item.description}" onchange="updateItemField(${index}, 'description', this.value)">
             </div>
             ${item.links && item.links.length > 0 ? `
-                <div class="links-editor">
+                <div class="links-editor" data-item-index="${index}">
                     <div class="links-editor-title">关联链接</div>
                     ${item.links.map((link, linkIndex) => `
-                        <div class="link-editor-item">
+                        <div class="link-editor-item" data-item-index="${index}" data-link-index="${linkIndex}" draggable="true">
+                            <span class="drag-handle link-drag-handle" title="拖拽排序">⠿</span>
                             <input type="text" class="form-input" placeholder="链接名称" value="${link.name}" onchange="updateLink(${index}, ${linkIndex}, 'name', this.value)">
                             <select class="form-select" onchange="updateLink(${index}, ${linkIndex}, 'type', this.value)">
                                 <option value="doc" ${link.type === 'doc' ? 'selected' : ''}>文档</option>
@@ -194,6 +196,71 @@ function renderItemsEditor() {
             `}
         </div>
     `).join('');
+
+    // 事项级排序绑定（container 节点复用，attachSortable 自带防重复绑定）
+    attachSortable(container, {
+        itemSelector: '.item-editor',
+        handleSelector: '.item-drag-handle',
+        onReorder: (from, to) => reorderFormItem(from, to)
+    });
+    // 链接级排序绑定（links-editor 随 innerHTML 重建为新节点，每次渲染后需重新绑定）
+    container.querySelectorAll('.links-editor').forEach(linksContainer => {
+        attachSortable(linksContainer, {
+            itemSelector: '.link-editor-item',
+            handleSelector: '.link-drag-handle',
+            onReorder: (from, to) => reorderFormLink(Number(linksContainer.dataset.itemIndex), from, to)
+        });
+        // 链接手柄的 dragstart 必须止冒泡：否则冒泡到外层事项级监听会因手柄不匹配被 preventDefault，整次拖拽被浏览器取消
+        linksContainer.addEventListener('dragstart', function (e) {
+            if (e.target.closest('.link-drag-handle')) e.stopPropagation();
+        });
+    });
+}
+
+// 拖拽重排前把 DOM 中未失焦的输入值写回 formItems，防止"输入未失焦即拖拽"丢数据
+function syncEditorInputsToState() {
+    const container = document.getElementById('itemsEditorList');
+    if (!container) return;
+    container.querySelectorAll('.item-editor[data-item-index]').forEach(row => {
+        const item = window.formItems[Number(row.dataset.itemIndex)];
+        if (!item) return;
+        const titleInput = row.querySelector('input[placeholder="事项标题"]');
+        const timeSelect = row.querySelector('.form-row select');
+        const descInput = row.querySelector('input[placeholder="事项描述"]');
+        if (titleInput) item.title = titleInput.value;
+        if (timeSelect) item.allocatedTime = timeSelect.value;
+        if (descInput) item.description = descInput.value;
+    });
+    container.querySelectorAll('.link-editor-item[data-item-index][data-link-index]').forEach(row => {
+        const item = window.formItems[Number(row.dataset.itemIndex)];
+        const link = item && item.links ? item.links[Number(row.dataset.linkIndex)] : null;
+        if (!link) return;
+        const nameInput = row.querySelector('input[placeholder="链接名称"]');
+        const typeSelect = row.querySelector('select');
+        const urlInput = row.querySelector('input[placeholder="链接地址"]');
+        if (nameInput) link.name = nameInput.value;
+        if (typeSelect) link.type = typeSelect.value;
+        if (urlInput) link.url = urlInput.value;
+    });
+}
+
+function reorderFormItem(from, to) {
+    syncEditorInputsToState();
+    const moved = window.formItems.splice(from, 1)[0];
+    window.formItems.splice(to, 0, moved);
+    window.formItems.forEach((item, i) => {
+        item.id = String(i + 1).padStart(2, '0');
+    });
+    renderItemsEditor();
+}
+
+function reorderFormLink(itemIndex, from, to) {
+    syncEditorInputsToState();
+    const links = window.formItems[itemIndex] && window.formItems[itemIndex].links;
+    if (!links) return;
+    const moved = links.splice(from, 1)[0];
+    links.splice(to, 0, moved);
+    renderItemsEditor();
 }
 
 function saveMeeting() {
@@ -289,5 +356,8 @@ window.addLink = addLink;
 window.removeLink = removeLink;
 window.updateLink = updateLink;
 window.renderItemsEditor = renderItemsEditor;
+window.syncEditorInputsToState = syncEditorInputsToState;
+window.reorderFormItem = reorderFormItem;
+window.reorderFormLink = reorderFormLink;
 window.saveMeeting = saveMeeting;
 window.deleteMeeting = deleteMeeting;
