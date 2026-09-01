@@ -135,9 +135,9 @@ function updateLink(itemIndex, linkIndex, field, value) {
 function renderItemsEditor() {
     const container = document.getElementById('itemsEditorList');
     container.innerHTML = window.formItems.map((item, index) => `
-        <div class="item-editor" data-item-index="${index}" draggable="true">
+        <div class="item-editor" data-item-index="${index}">
             <div class="item-editor-header">
-                <span class="drag-handle item-drag-handle" title="拖拽排序">⠿</span>
+                <span class="drag-handle item-drag-handle" draggable="true" title="拖拽排序">⠿</span>
                 <div class="item-editor-title">
                     <span class="item-editor-number">${String(index + 1).padStart(2, '0')}</span>
                     事项 ${index + 1}
@@ -169,8 +169,8 @@ function renderItemsEditor() {
                 <div class="links-editor" data-item-index="${index}">
                     <div class="links-editor-title">关联链接</div>
                     ${item.links.map((link, linkIndex) => `
-                        <div class="link-editor-item" data-item-index="${index}" data-link-index="${linkIndex}" draggable="true">
-                            <span class="drag-handle link-drag-handle" title="拖拽排序">⠿</span>
+                        <div class="link-editor-item" data-item-index="${index}" data-link-index="${linkIndex}">
+                            <span class="drag-handle link-drag-handle" draggable="true" title="拖拽排序">⠿</span>
                             <input type="text" class="form-input" placeholder="链接名称" value="${link.name}" onchange="updateLink(${index}, ${linkIndex}, 'name', this.value)">
                             <select class="form-select" onchange="updateLink(${index}, ${linkIndex}, 'type', this.value)">
                                 <option value="doc" ${link.type === 'doc' ? 'selected' : ''}>文档</option>

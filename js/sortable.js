@@ -52,6 +52,13 @@ function attachSortable(container, options) {
         } catch (err) {
             // 忽略个别环境 setData 的安全异常
         }
+        try {
+            // 拖拽源常是手柄（draggable 设在手柄上），默认拖拽影像只是小图标，改为整行更直观
+            const rect = row.getBoundingClientRect();
+            e.dataTransfer.setDragImage(row, rect.width / 2, rect.height / 2);
+        } catch (err) {
+            // 个别环境不支持 setDragImage，忽略即可
+        }
     });
 
     container.addEventListener('dragover', function (e) {

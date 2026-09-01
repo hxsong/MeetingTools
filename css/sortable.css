@@ -5,11 +5,15 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
     flex-shrink: 0;
     color: var(--text-tertiary);
     cursor: grab;
+    /* 手柄即拖拽源：禁止文字选中/手势抢占，Safari 需显式声明可拖拽 */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: element;
     transition: color var(--transition);
 }
 
